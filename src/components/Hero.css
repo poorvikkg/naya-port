@@ -102,8 +102,7 @@
 
 @keyframes mobile-loader-flash {
   0%, 100% { opacity: 0; }
-  28% { opacity: 0.2; }
-  46% { opacity: 0.42; }
+  36% { opacity: 0.36; }
 }
 
 .intro-loader__reveal {
@@ -156,6 +155,10 @@
 
   .intro-loader__name.is-written {
     transform: translate(-5vw, -50%);
+  }
+
+  .intro-loader.is-exiting .intro-loader__name {
+    opacity: 0;
   }
 
   .intro-loader__name.is-split .intro-loader__name-part--left {

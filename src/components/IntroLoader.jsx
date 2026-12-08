@@ -26,17 +26,21 @@ export default function IntroLoader({ onComplete }) {
       const writeTimer = setTimeout(() => setNameWritten(true), 100);
       const flashTimer = setTimeout(() => {
         setFlashing(true);
+      }, mobileLoaderDelay);
+      const revealTimer = setTimeout(() => {
+        setFlashing(false);
         setExiting(true);
         onComplete?.();
-      }, mobileLoaderDelay);
+      }, mobileLoaderDelay + mobileFlashDuration);
       const unmountTimer = setTimeout(
         () => setUnmounted(true),
-        mobileLoaderDelay + mobileFlashDuration
+        mobileLoaderDelay + mobileFlashDuration + 100
       );
 
       return () => {
         clearTimeout(writeTimer);
         clearTimeout(flashTimer);
+        clearTimeout(revealTimer);
         clearTimeout(unmountTimer);
       };
     }
@@ -91,7 +95,7 @@ export default function IntroLoader({ onComplete }) {
       className={`intro-loader fixed inset-0 z-[70] flex items-center justify-center${exiting ? " is-exiting" : ""}${flashing ? " is-flashing" : ""}`}
       style={{
         backgroundColor: exiting ? "transparent" : "#f4f1ea",
-        transition: `background-color ${isMobile ? 350 : expandDuration}ms ${loaderEase}`,
+        transition: isMobile ? "none" : `background-color ${expandDuration}ms ${loaderEase}`,
       }}
     >
       <div
