@@ -87,7 +87,7 @@
 
 .intro-loader.is-flashing .intro-loader__name {
   opacity: 0;
-  transition: opacity 120ms ease-out;
+  transition: opacity 250ms ease-out;
 }
 
 .intro-loader.is-flashing::after {
@@ -97,12 +97,13 @@
   background: #f4f1ea;
   content: "";
   pointer-events: none;
-  animation: mobile-loader-flash 480ms ease-out both;
+  animation: mobile-loader-flash 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes mobile-loader-flash {
   0%, 100% { opacity: 0; }
-  18% { opacity: 0.82; }
+  28% { opacity: 0.2; }
+  46% { opacity: 0.42; }
 }
 
 .intro-loader__reveal {
@@ -150,6 +151,11 @@
     box-sizing: border-box;
     gap: 0.12em;
     font-size: clamp(1.4rem, 7vw, 2.35rem);
+    transform: translate(-5vw, -50%);
+  }
+
+  .intro-loader__name.is-written {
+    transform: translate(-5vw, -50%);
   }
 
   .intro-loader__name.is-split .intro-loader__name-part--left {
