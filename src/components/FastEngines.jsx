@@ -54,30 +54,31 @@ function DeckCard({ card, idx, total, scrollYProgress }) {
   const step = 1 / (total - 1);
   const start = Math.max(0, (idx - 1) * step);
   const end = idx * step;
+  const arriveEnd = Math.min(1, start + step * 0.3);
 
   const fromX = idx % 2 === 1 ? "125vw" : "-125vw";
   const x = useTransform(
     scrollYProgress,
-    idx === 0 ? [0, 1] : [start, end],
+    idx === 0 ? [0, 1] : [start, arriveEnd],
     idx === 0 ? ["0vw", "0vw"] : [fromX, "0vw"]
   );
 
   const restingRotate = (idx % 2 === 0 ? -1 : 1) * ((idx % 3) + 1) * 1.2;
   const rotate = useTransform(
     scrollYProgress,
-    idx === 0 ? [0, 1] : [start, end],
+    idx === 0 ? [0, 1] : [start, arriveEnd],
     idx === 0 ? [0, -2] : [idx % 2 === 1 ? 16 : -16, restingRotate]
   );
 
   const scale = useTransform(
     scrollYProgress,
-    [end, Math.min(1, end + step * 1.5)],
+    [end, Math.min(1, end + step * 0.3)],
     [1, 0.94]
   );
 
   const opacity = useTransform(
     scrollYProgress,
-    idx === 0 ? [0, 1] : [start, start + 0.04],
+    idx === 0 ? [0, 1] : [start, arriveEnd],
     idx === 0 ? [1, 1] : [0, 1]
   );
 
@@ -141,7 +142,7 @@ function DsaHorizontalTrack() {
   });
 
   return (
-    <div ref={targetRef} className="relative h-[360vh]">
+    <div ref={targetRef} className="relative h-[560vh]">
       <div className="fast-section-bridge-line" aria-hidden="true" />
       <div className="sticky top-0 z-10 h-screen flex items-center overflow-hidden px-5 sm:px-10">
         <div className="relative z-10 max-w-[1440px] w-full mx-auto grid lg:grid-cols-12 gap-12 items-center -translate-y-24 sm:-translate-y-32">
@@ -223,11 +224,15 @@ function SystemDesignFlipCards() {
     offset: ["start start", "end end"],
   });
 
-  const rotateY = useTransform(scrollYProgress, [0.02, 0.86], [0, 180]);
-  const scale = useTransform(scrollYProgress, [0.02, 0.45, 0.86], [1, 1.04, 1]);
+  const rotateY = useTransform(
+    scrollYProgress,
+    [0.03, 0.38, 0.62, 0.97],
+    [0, 0, 180, 180]
+  );
+  const scale = useTransform(scrollYProgress, [0.38, 0.5, 0.62], [1, 1.035, 1]);
 
   return (
-    <div ref={flipRef} className="relative -mt-[20vh] h-[135vh]">
+    <div ref={flipRef} className="relative -mt-[20vh] h-[340vh]">
       <div className="sticky top-0 relative h-screen flex flex-col justify-center px-5 sm:px-10 max-w-[1440px] mx-auto">
         <div className="relative z-10 border-b border-white/10 pb-6 mb-10 flex items-end justify-between">
           <div>

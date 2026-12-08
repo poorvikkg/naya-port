@@ -26,7 +26,7 @@ function LeadershipCard({ item, idx, scrollYProgress }) {
   const reduceMotion = useReducedMotion();
   const rotateY = useTransform(
     scrollYProgress,
-    [0.12, 0.88],
+    [0.3, 0.7],
     manualFlip ? [180, 180] : [0, 180]
   );
   const smoothRotateY = useSpring(rotateY, {
@@ -144,7 +144,7 @@ export default function Leadership() {
           </span>
         </div>
 
-        <div ref={flipSectionRef} className="relative h-[220vh]">
+        <div ref={flipSectionRef} className="relative h-[300vh]">
           <div className="sticky top-0 flex h-screen items-center">
             <div className="grid w-full md:grid-cols-2 gap-8">
               {LEADERSHIP_ONLY.map((item, idx) => (

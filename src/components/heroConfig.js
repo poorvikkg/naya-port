@@ -9,8 +9,9 @@ export const HERO_CONFIG = {
   mobileCompositeWebp: `${publicPath}images/mobile.webp`,
   animation: {
     fadeDuration: 1.5,
-    zoomDuration: 12,
-    endScale: 1.02,
+    mobileFadeDuration: 0.55,
+    mobileLoaderDelay: 1450,
+    mobileFlashDuration: 480,
     loaderExpandDuration: 1500,
     loaderEase: "cubic-bezier(0.65,0,0.35,1)",
     parallaxDistance: 9,

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { HERO_CONFIG } from "./heroConfig";
 import { getParallaxOffset } from "./heroAnimations";
@@ -8,6 +8,7 @@ import "./Hero.css";
 export default function Hero({ ready = true }) {
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const [isMobile] = useState(() => window.matchMedia("(max-width: 700px)").matches);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -40,20 +41,16 @@ export default function Hero({ ready = true }) {
       <motion.div
         className="cinematic-hero__composite"
         style={{ x: reduceMotion ? 0 : x, y: reduceMotion ? 0 : y }}
-        initial={{ opacity: 0, scale: 1 }}
-        animate={{
-          opacity: ready ? 1 : 0,
-          scale: ready && !reduceMotion ? HERO_CONFIG.animation.endScale : 1,
-        }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: ready ? 1 : 0 }}
         transition={{
-          opacity: { duration: reduceMotion ? 0.01 : HERO_CONFIG.animation.fadeDuration },
-          scale: reduceMotion
-            ? { duration: 0.01 }
-              : {
-                  duration: HERO_CONFIG.animation.zoomDuration,
-                  delay: ready ? HERO_CONFIG.animation.fadeDuration : 0,
-                  ease: [0.18, 0.65, 0.25, 1],
-                },
+          opacity: {
+            duration: reduceMotion
+              ? 0.01
+              : isMobile
+                ? HERO_CONFIG.animation.mobileFadeDuration
+                : HERO_CONFIG.animation.fadeDuration,
+          },
         }}
         aria-hidden="true"
       >

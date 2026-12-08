@@ -111,7 +111,7 @@ export default function Projects() {
       </div>
 
       {/* Sticky Stacking Case Deck */}
-      <div className="space-y-8 pb-12">
+      <div className="space-y-16 sm:space-y-10 pb-16">
         {PROJECTS.map((project, idx) => (
           <StickyCaseCard
             key={project.title}
