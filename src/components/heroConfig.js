@@ -1,10 +1,12 @@
+const publicPath = import.meta.env.BASE_URL;
+
 export const HERO_CONFIG = {
   name: "POORVIK",
   loaderName: "POORVIK KUTHYALA",
-  composite: "/images/com.png",
-  compositeWebp: "/images/com.webp",
-  mobileComposite: "/images/mobile.png",
-  mobileCompositeWebp: "/images/mobile.webp",
+  composite: `${publicPath}images/com.png`,
+  compositeWebp: `${publicPath}images/com.webp`,
+  mobileComposite: `${publicPath}images/mobile.png`,
+  mobileCompositeWebp: `${publicPath}images/mobile.webp`,
   animation: {
     fadeDuration: 1.5,
     zoomDuration: 12,

@@ -2,20 +2,22 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import "./Leadership.css";
 
+const PUBLIC_PATH = import.meta.env.BASE_URL;
+
 const LEADERSHIP_ONLY = [
   {
     num: "01",
     role: "Founding President",
     org: "Nucleus SJEC — College Technical Club",
     impact: "Organized coding events and built a strong developer community on campus.",
-    photos: ["/images/s2.jpeg"],
+    photos: [`${PUBLIC_PATH}images/s2.jpeg`],
   },
   {
     num: "02",
     role: "Campus Representative",
     org: "GeeksforGeeks",
     impact: "Conducted technical seminars and promoted DSA culture across the student body.",
-    photos: ["/images/s1.jpeg"],
+    photos: [`${PUBLIC_PATH}images/s1.jpeg`],
   },
 ];
 

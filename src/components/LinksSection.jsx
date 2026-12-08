@@ -2,13 +2,15 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, FileDown } from "lucide-react";
 import { PERSONAL_INFO } from "../data/portfolio";
 
+const PUBLIC_PATH = import.meta.env.BASE_URL;
+
 const LINKS = [
   {
     num: "01",
     name: "Resume / CV",
     handle: "resume.pdf",
     tag: "Download PDF",
-    href: "/resume.pdf",
+    href: `${PUBLIC_PATH}resume.pdf`,
     download: "Poorvik_Kuthyala_Resume.pdf",
     isResume: true,
   },
@@ -80,7 +82,7 @@ export default function LinksSection() {
         <motion.a
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          href="/resume.pdf"
+          href={`${PUBLIC_PATH}resume.pdf`}
           download="Poorvik_Kuthyala_Resume.pdf"
           className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0a0a0b] text-[#f4f1ea] font-mono text-xs uppercase tracking-wider hover:bg-emerald-700 transition-colors w-fit"
         >
