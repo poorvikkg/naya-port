@@ -106,7 +106,10 @@
 
 @media (max-width: 700px) {
   .cinematic-hero {
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .cinematic-hero__composite img {

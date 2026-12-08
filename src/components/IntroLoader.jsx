@@ -3,6 +3,7 @@ import { HERO_CONFIG } from "./heroConfig";
 import HeroImage from "./HeroImage";
 
 export default function IntroLoader({ onComplete }) {
+  const loaderRef = useRef(null);
   const slotRef = useRef(null);
   const expandDuration = HERO_CONFIG.animation.loaderExpandDuration;
   const heroFadeDuration = HERO_CONFIG.animation.fadeDuration * 1000;
@@ -23,13 +24,14 @@ export default function IntroLoader({ onComplete }) {
     const exitDelay = 2600;
     const expandTimer = setTimeout(() => {
       const rect = slotRef.current?.getBoundingClientRect();
-      if (rect) {
+      const viewport = loaderRef.current?.getBoundingClientRect();
+      if (rect && viewport) {
         setRevealFrame({
           width: rect.width,
           height: rect.height,
           scale: Math.max(
-            window.innerWidth / rect.width,
-            window.innerHeight / rect.height
+            viewport.width / rect.width,
+            viewport.height / rect.height
           ),
         });
         setExpanding(true);
@@ -59,6 +61,7 @@ export default function IntroLoader({ onComplete }) {
 
   return (
     <div
+      ref={loaderRef}
       aria-hidden="true"
       className={`intro-loader fixed inset-0 z-[70] flex items-center justify-center${exiting ? " is-exiting" : ""}`}
       style={{
