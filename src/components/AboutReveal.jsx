@@ -31,6 +31,7 @@ export default function AboutReveal() {
     <section
       id="about"
       ref={containerRef}
+      data-cursor="scroll"
       className="relative h-[240vh]"
     >
       {/* Pinned Viewport */}

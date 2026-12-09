@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 
 export default function CustomCursor() {
   const [visible, setVisible] = useState(false);
@@ -8,14 +8,12 @@ export default function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const ringX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.4 });
-  const ringY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.4 });
-
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const onMove = (e) => {
       setVisible(true);
+      document.documentElement.classList.add("has-pixel-cursor");
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
 
@@ -29,68 +27,51 @@ export default function CustomCursor() {
       }
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      setVisible(false);
+      document.documentElement.classList.remove("has-pixel-cursor");
+    };
 
     window.addEventListener("mousemove", onMove);
     document.addEventListener("mouseleave", onLeave);
     return () => {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
+      document.documentElement.classList.remove("has-pixel-cursor");
     };
   }, [mouseX, mouseY]);
 
   if (!visible) return null;
 
-  const size = mode === "scroll" ? 96 : mode === "pointer" ? 50 : 34;
-
   return (
     <div className="pointer-events-none fixed inset-0 z-[100] hidden md:block">
-      {/* Center Dot */}
-      <motion.div
+      <motion.svg
         style={{
           x: mouseX,
           y: mouseY,
-          translateX: "-50%",
-          translateY: "-50%",
+          scale: mode === "pointer" ? 1.12 : 1,
         }}
-        animate={{ opacity: mode === "scroll" ? 0 : 1 }}
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-white mix-blend-difference"
-      />
-
-      {/* Trailing Ring */}
-      <motion.div
-        style={{
-          x: ringX,
-          y: ringY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: size,
-          height: size,
-          backgroundColor:
-            mode === "scroll"
-              ? "#0a0a0b"
-              : mode === "pointer"
-              ? "rgba(244, 241, 234, 0.25)"
-              : "rgba(244, 241, 234, 0)",
-          borderColor:
-            mode === "scroll" ? "#f4f1ea" : "rgba(160, 160, 165, 0.55)",
-        }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 rounded-full border flex flex-col items-center justify-center shadow-sm"
+        viewBox="0 0 28 30"
+        aria-hidden="true"
+        className="pixel-cursor fixed left-0 top-0 h-8 w-7 origin-top-left"
       >
-        {mode === "scroll" && (
-          <div className="flex flex-col items-center gap-1.5">
-            <span className="font-display text-[10px] tracking-[0.28em] uppercase text-[#f4f1ea] font-semibold">
-              SCROLL
-            </span>
-            <span className="relative w-[1px] h-4 bg-[#f4f1ea]/30">
-              <span className="absolute left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#f4f1ea] animate-cursor-dot" />
-            </span>
-          </div>
-        )}
-      </motion.div>
+        <path
+          d="M2 1h5v4h4v4h4v4h4v4h5v5h-5v4h-5v-5h-4v-4H6v-4H2z"
+          fill={mode === "pointer" ? "#34d399" : "#f4f1ea"}
+          stroke="#0a0a0b"
+          strokeWidth="2"
+          shapeRendering="crispEdges"
+        />
+      </motion.svg>
+
+      {mode === "scroll" && (
+        <motion.span
+          style={{ x: mouseX, y: mouseY, translateX: 22, translateY: 18 }}
+          className="fixed left-0 top-0 border border-[#f4f1ea]/60 bg-[#0a0a0b] px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-[#f4f1ea]"
+        >
+          Scroll
+        </motion.span>
+      )}
     </div>
   );
 }

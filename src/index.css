@@ -81,13 +81,15 @@
   }
 }
 
-@keyframes cursor-scroll-dot {
-  0% { opacity: 0; top: 0; }
-  12% { opacity: 1; top: 0; }
-  75% { opacity: 1; top: 14px; }
-  88%, 100% { opacity: 0; top: 14px; }
+.pixel-cursor {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  will-change: transform;
 }
 
-.animate-cursor-dot {
-  animation: cursor-scroll-dot 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+@media (pointer: fine) and (min-width: 768px) {
+  html.has-pixel-cursor,
+  html.has-pixel-cursor * {
+    cursor: none !important;
+  }
 }
