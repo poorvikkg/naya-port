@@ -1,7 +1,7 @@
 .leadership-card {
   position: relative;
   min-width: 0;
-  height: 410px;
+  height: 440px;
   perspective: 1400px;
 }
 
@@ -40,6 +40,7 @@
 
 .leadership-card__front {
   transition: border-color 250ms ease;
+  color: #0a0a0b;
 }
 
 .leadership-card:hover .leadership-card__front,
@@ -91,7 +92,7 @@
 
 @media (max-width: 639px) {
   .leadership-card {
-    height: 360px;
+    height: 410px;
   }
 }
 

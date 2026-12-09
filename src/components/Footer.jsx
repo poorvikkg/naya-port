@@ -21,7 +21,9 @@ export default function Footer() {
       await fetch(PERSONAL_INFO.contactEndpoint, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        // text/plain is allowed for no-cors requests; keep the JSON payload
+        // readable to the Apps Script handler without triggering a preflight.
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: JSON.stringify(form),
       });
       setStatus("success");
@@ -57,6 +59,7 @@ export default function Footer() {
         <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <input
+              aria-label="Your name"
               type="text"
               required
               placeholder="NAME"
@@ -65,6 +68,7 @@ export default function Footer() {
               className="w-full px-4 py-3.5 rounded-xl bg-white/70 border border-zinc-300 font-mono text-xs text-[#0a0a0b] placeholder:text-zinc-400 focus:outline-none focus:border-[#0a0a0b] transition-colors"
             />
             <input
+              aria-label="Your email"
               type="email"
               required
               placeholder="EMAIL"
@@ -79,6 +83,7 @@ export default function Footer() {
               <button
                 key={r}
                 type="button"
+                aria-pressed={form.reason === r}
                 onClick={() => setForm({ ...form, reason: r })}
                 className={`px-4 py-2 rounded-full font-mono text-xs transition-colors cursor-pointer ${
                   form.reason === r
@@ -92,6 +97,7 @@ export default function Footer() {
           </div>
 
           <textarea
+            aria-label="Your message"
             rows={4}
             required
             placeholder="MESSAGE"

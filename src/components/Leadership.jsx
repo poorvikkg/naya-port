@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight, RotateCw } from "lucide-react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import "./Leadership.css";
 
 const PUBLIC_PATH = import.meta.env.BASE_URL;
@@ -22,14 +23,24 @@ const LEADERSHIP_ONLY = [
 ];
 
 function LeadershipCard({ item, idx, scrollYProgress }) {
-  const [manualFlip, setManualFlip] = useState(false);
+  const [manualOverride, setManualOverride] = useState(null);
+  const [isFlipped, setIsFlipped] = useState(false);
   const reduceMotion = useReducedMotion();
-  const rotateY = useTransform(
+  const scrollRotation = useTransform(
     scrollYProgress,
-    [0.34, 0.66],
-    manualFlip ? [180, 180] : [0, 180]
+    idx === 0 ? [0.18, 0.42] : [0.48, 0.72],
+    [0, 180]
   );
-  const smoothRotateY = useSpring(rotateY, {
+  const selectedRotation = useTransform(
+    scrollRotation,
+    [0, 180],
+    manualOverride === null ? [0, 180] : manualOverride ? [180, 180] : [0, 0]
+  );
+  useMotionValueEvent(selectedRotation, "change", (rotation) => {
+    const nextIsFlipped = rotation >= 90;
+    setIsFlipped((current) => current === nextIsFlipped ? current : nextIsFlipped);
+  });
+  const smoothRotation = useSpring(selectedRotation, {
     stiffness: 110,
     damping: 28,
     mass: 0.65,
@@ -46,48 +57,62 @@ function LeadershipCard({ item, idx, scrollYProgress }) {
       <button
         type="button"
         className="leadership-card__flip"
-        aria-label={`Flip ${item.role} card`}
-        aria-pressed={manualFlip}
-        onClick={() => setManualFlip((flipped) => !flipped)}
+        aria-label={`${isFlipped ? "Show details for" : "Show photos for"} ${item.role}`}
+        aria-pressed={isFlipped}
+        onClick={() => {
+          const currentlyFlipped = selectedRotation.get() >= 90;
+          setManualOverride(manualOverride === null ? !currentlyFlipped : !manualOverride);
+        }}
       >
         <motion.span
-          style={{ rotateY: reduceMotion ? 0 : smoothRotateY, transformStyle: "preserve-3d" }}
+          style={{
+            rotateY: reduceMotion ? selectedRotation : smoothRotation,
+            transformStyle: "preserve-3d",
+          }}
           className="leadership-card__inner"
         >
-          <span className="leadership-card__face leadership-card__front rounded-3xl p-8 sm:p-12 border border-current/15 bg-black/10 backdrop-blur-sm">
+          <span className="leadership-card__face leadership-card__front rounded-[2rem] p-7 sm:p-10 border border-zinc-900/10 bg-white shadow-xl">
             <span className="flex items-center justify-between font-mono text-xs uppercase tracking-widest opacity-60">
-              <span>{item.num} / LEADERSHIP</span>
+              <span className="text-emerald-800">{item.num} / LEADERSHIP</span>
+              <span className="text-zinc-500">(FIELD NOTES)</span>
             </span>
 
             <span className="leadership-card__copy">
-              <span className="block font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
+              <span className="block font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.96] tracking-tight text-[#0a0a0b]">
                 {item.role}
               </span>
-              <span className="block font-serif italic text-xl sm:text-2xl opacity-85 mt-3">
+              <span className="block font-serif italic text-xl sm:text-2xl text-emerald-800 mt-3">
                 {item.org}
               </span>
-              <span className="block text-sm sm:text-base opacity-70 leading-relaxed pt-2">
+              <span className="block text-sm sm:text-base text-zinc-600 leading-relaxed pt-3">
                 {item.impact}
               </span>
             </span>
+            <span className="flex items-center gap-2 border-t border-zinc-900/10 pt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+              <RotateCw className="h-3.5 w-3.5 text-emerald-700" /> Click to view moments
+            </span>
           </span>
 
-          <span className="leadership-card__face leadership-card__back rounded-3xl overflow-hidden border border-current/15 bg-black">
+          <span className="leadership-card__face leadership-card__back rounded-[2rem] overflow-hidden border border-zinc-900/10 bg-white shadow-xl">
             {item.photos.length > 1 ? (
               <span className="leadership-card__photo-pair">
                 {item.photos.map((src) => (
-                  <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+                  <img key={src} src={src} alt={`${item.role} at ${item.org}`} loading="lazy" decoding="async" />
                 ))}
               </span>
             ) : (
               <img
                 className="leadership-card__single-photo"
                 src={item.photos[0]}
-                alt=""
+                alt={`${item.role} at ${item.org}`}
                 loading="lazy"
                 decoding="async"
               />
             )}
+            <span className="absolute inset-x-2 bottom-2 flex items-center justify-between rounded-2xl bg-black/65 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+              <span>{item.num} / MOMENTS</span>
+              <span className="flex items-center gap-1.5">Back to details <ArrowUpRight className="h-3 w-3" /></span>
+            </span>
           </span>
         </motion.span>
       </button>
@@ -98,67 +123,46 @@ function LeadershipCard({ item, idx, scrollYProgress }) {
 
 export default function Leadership() {
   const sectionRef = useRef(null);
-  const flipSectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const { scrollYProgress: flipProgress } = useScroll({
-    target: flipSectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  const backgroundColor = useTransform(
-    scrollYProgress,
-    [0.1, 0.4, 0.7, 0.95],
-    ["#f4f1ea", "#064e3b", "#0a0a0b", "#f4f1ea"]
-  );
-  const textColor = useTransform(
-    scrollYProgress,
-    [0.1, 0.35, 0.75, 0.95],
-    ["#0a0a0b", "#f4f1ea", "#f4f1ea", "#0a0a0b"]
-  );
 
   return (
-    <motion.section
+    <section
       id="leadership"
       ref={sectionRef}
-      style={{ backgroundColor, color: textColor }}
-      className="py-20 sm:py-28 px-5 sm:px-10 transition-colors"
+      className="bg-[#f4f1ea] text-[#0a0a0b] py-20 sm:py-28 px-5 sm:px-10"
     >
       <div className="max-w-[1440px] mx-auto space-y-12">
-        <div className="border-b border-current/15 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="border-b border-zinc-900/15 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.26em] opacity-60">
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-zinc-500">
               (LEADERSHIP)
             </p>
             <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.92] mt-2">
               Leading from{" "}
-              <span className="font-serif italic font-medium lowercase text-emerald-400">
+              <span className="font-serif italic font-medium lowercase text-emerald-700">
                 the front.
               </span>
             </h2>
           </div>
-          <span className="font-mono text-xs uppercase tracking-widest opacity-50">
+          <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
             01 — 02
           </span>
         </div>
 
-        <div ref={flipSectionRef} className="relative h-[400vh]">
-          <div className="sticky top-0 flex h-screen items-center">
-            <div className="grid w-full md:grid-cols-2 gap-8">
-              {LEADERSHIP_ONLY.map((item, idx) => (
-                <LeadershipCard
-                  key={item.num}
-                  item={item}
-                  idx={idx}
-                  scrollYProgress={flipProgress}
-                />
-              ))}
-            </div>
-          </div>
+        <div className="grid w-full gap-6 lg:grid-cols-2 lg:gap-8">
+          {LEADERSHIP_ONLY.map((item, idx) => (
+            <LeadershipCard
+              key={item.num}
+              item={item}
+              idx={idx}
+              scrollYProgress={scrollYProgress}
+            />
+          ))}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

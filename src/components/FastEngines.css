@@ -8,23 +8,10 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(255 255 255 / 8%) 16%,
+    rgb(10 10 11 / 14%) 16%,
     rgb(52 211 153 / 25%) 50%,
-    rgb(255 255 255 / 8%) 84%,
+    rgb(10 10 11 / 14%) 84%,
     transparent
   );
-  pointer-events: none;
-}
-
-.fast-section-bridge-line {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  bottom: 50vh;
-  left: 0;
-  width: clamp(8rem, 28vw, 26rem);
-  height: 1px;
-  margin-inline: auto;
-  background: linear-gradient(90deg, transparent, rgb(52 211 153 / 55%), transparent);
   pointer-events: none;
 }

@@ -3,14 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "../data/portfolio";
 
-const CASE_ACCENTS = [
-  "bg-[#0a0a0b] text-[#f4f1ea]",
-  "bg-emerald-950 text-emerald-50",
-  "bg-zinc-900 text-white",
-  "bg-indigo-950 text-indigo-50",
-  "bg-[#141416] text-[#f4f1ea]",
-  "bg-stone-900 text-stone-50",
-];
+const CASE_ACCENT = "bg-[#0a0a0b] text-[#f4f1ea]";
 
 function StickyCaseCard({ project, idx, total }) {
   const cardRef = useRef(null);
@@ -26,22 +19,25 @@ function StickyCaseCard({ project, idx, total }) {
     <div
       ref={cardRef}
       className="sticky"
-      style={{ top: `${92 + idx * 14}px`, zIndex: idx + 1 }}
+      style={{ top: `${72 + idx * 10}px`, zIndex: idx + 1 }}
     >
       <motion.article
         style={{ scale, opacity }}
-        className={`group rounded-3xl p-7 sm:p-12 grid lg:grid-cols-12 gap-8 items-center shadow-2xl border border-white/10 ${
-          CASE_ACCENTS[idx % CASE_ACCENTS.length]
-        }`}
+        className={`group relative min-h-[420px] overflow-hidden rounded-3xl p-6 sm:min-h-[460px] sm:p-12 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center shadow-2xl border border-emerald-300/15 ${CASE_ACCENT}`}
       >
-        <div className="lg:col-span-8 space-y-5">
-          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest opacity-60">
+        <div className="pointer-events-none absolute -right-10 -top-16 size-64 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-16 right-8 select-none font-display text-[18rem] font-bold leading-none text-white/[0.035]" aria-hidden="true">
+          {String(idx + 1).padStart(2, "0")}
+        </div>
+
+        <div className="relative z-10 min-w-0 lg:col-span-8 space-y-4 sm:space-y-5">
+          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-emerald-200/70">
             <span>0{idx + 1} / 0{total}</span>
-            <span>·</span>
+            <span className="text-emerald-400">·</span>
             <span>{project.category}</span>
           </div>
 
-          <h3 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform duration-300">
+          <h3 className="break-words font-display text-3xl sm:text-6xl font-bold uppercase leading-[0.98] tracking-tight group-hover:translate-x-2 transition-transform duration-300">
             {project.title}
           </h3>
 
@@ -61,7 +57,7 @@ function StickyCaseCard({ project, idx, total }) {
           </div>
         </div>
 
-        <div className="lg:col-span-4 flex lg:justify-end items-center gap-4">
+        <div className="relative z-10 lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-3">
           {project.github && (
             <a
               href={project.github}
@@ -113,7 +109,7 @@ export default function Projects() {
       {/* Sticky Stacking Case Deck */}
       <div className="pb-16">
         {PROJECTS.map((project, idx) => (
-          <div key={project.title} className="relative h-[130vh] sm:h-[115vh]">
+          <div key={project.title} className="relative h-[105vh] sm:h-[100vh]">
             <StickyCaseCard
               project={project}
               idx={idx}

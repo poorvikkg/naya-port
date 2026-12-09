@@ -59,11 +59,21 @@ export default function Education() {
               key={edu.degree}
               onMouseEnter={() => setActiveIdx(idx)}
               onClick={() => setActiveIdx(idx)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setActiveIdx(idx);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isActive}
+              aria-label={`${edu.degree} at ${edu.institution}`}
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative cursor-pointer"
+              className="relative cursor-pointer rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
             >
               {/* Animated Timeline Node Dot */}
               <motion.span
