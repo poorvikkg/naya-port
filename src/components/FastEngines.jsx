@@ -25,7 +25,7 @@ const DSA_CARDS = [
   },
   {
     num: "03",
-    stat: "4,000+",
+    stat: "3,000+",
     title: "Problems Solved",
     sub: "Across coding platforms",
     accent: "bg-white text-[#0a0a0b] border-zinc-900/10",
@@ -189,7 +189,7 @@ function DsaHorizontalTrack() {
   });
 
   return (
-    <div ref={targetRef} className="relative h-[600vh]" data-cursor="scroll">
+    <div ref={targetRef} className="relative h-[520vh] sm:h-[600vh]" data-cursor="scroll">
       <div className="sticky top-0 h-screen overflow-hidden [perspective:1400px]">
         <motion.div className="flex h-full w-[600%]" style={{ x: trackX }}>
           <DsaSlide index={0} activeIndex={activeIndex} scrollYProgress={scrollYProgress} />
@@ -265,7 +265,7 @@ function SystemDesignFlipCards() {
   const scale = useTransform(scrollYProgress, [0.38, 0.5, 0.62], [1, 1.035, 1]);
 
   return (
-    <div ref={flipRef} className="relative -mt-[20vh] h-[260vh]" data-cursor="scroll">
+    <div ref={flipRef} className="relative -mt-[20vh] h-[220vh] sm:h-[260vh]" data-cursor="scroll">
       <div className="sticky top-0 relative h-screen flex flex-col justify-center px-5 sm:px-10 max-w-[1440px] mx-auto">
         <div className="relative z-10 border-b border-zinc-900/15 pb-6 mb-10 flex items-end justify-between">
           <div>

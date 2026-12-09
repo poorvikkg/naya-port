@@ -32,7 +32,7 @@ export default function AboutReveal() {
       id="about"
       ref={containerRef}
       data-cursor="scroll"
-      className="relative h-[240vh]"
+      className="relative h-[210vh] sm:h-[240vh]"
     >
       {/* Pinned Viewport */}
       <div className="sticky top-0 h-screen flex flex-col justify-between py-20 sm:py-24 overflow-hidden">

@@ -18,7 +18,7 @@ function StickyCaseCard({ project, idx, total }) {
   return (
     <div
       ref={cardRef}
-      className="sticky"
+      className="relative md:sticky"
       style={{ top: `${72 + idx * 10}px`, zIndex: idx + 1 }}
     >
       <motion.article
@@ -109,7 +109,7 @@ export default function Projects() {
       {/* Sticky Stacking Case Deck */}
       <div className="pb-16">
         {PROJECTS.map((project, idx) => (
-          <div key={project.title} className="relative h-[105vh] sm:h-[100vh]">
+          <div key={project.title} className="relative pb-6 md:h-[100vh] md:pb-0">
             <StickyCaseCard
               project={project}
               idx={idx}
